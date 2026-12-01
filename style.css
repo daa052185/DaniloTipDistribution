@@ -1,1 +1,21 @@
+   grid-template-columns: repeat(4, 1fr);
+    }
 
+    .featured {
+        background: white;
+        color: black;
+    }
+
+    .featured span,
+    .featured small {
+        color: #555;
+    }
+
+    .table-wrapper {
+        overflow: visible;
+    }
+
+    tr {
+        break-inside: avoid;
+    }
+}

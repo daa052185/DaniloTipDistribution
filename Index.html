@@ -1,1 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+    <meta name="description" content="A professional credit card tip distribution calculator for cafes and restaurants.">
+
+    <title>Danilo's TipShare | Restaurant Tip Pool Management System</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="nav-container">
+            <div class="logo">TipShare<span>.</span></div>
+            <div class="nav-label">Hospitality Management Tools</div>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section class="intro">
+            <div class="eyebrow">PAYROLL & OPERATIONS</div>
+            <h1>Tip Distribution Dashboard</h1>
+            <p>Calculate and distribute credit card gratuities based on employee hours worked.</p>
+        </section>
+
+        <!-- BUSINESS INFORMATION -->
+
+        <section class="panel">
+            <div class="section-number">01 / BUSINESS INFORMATION</div>
+            <h2>Distribution Details</h2>
+
+            <div class="form-grid">
+
+                <div class="field full-width">
+                    <label for="businessName">Business Name</label>
+                    <input type="text" id="businessName" placeholder="Enter business name">
+                </div>
+
+                <div class="field">
+                    <label for="startDate">Pay Period Start</label>
+                    <input type="date" id="startDate">
+                </div>
+
+                <div class="field">
+                    <label for="endDate">Pay Period End</label>
+                    <input type="date" id="endDate">
+                </div>
+
+                <div class="field">
+                    <label for="distributionDate">Distribution Date</label>
+                    <input type="date" id="distributionDate">
+                </div>
+
+                <div class="field">
+                    <label for="totalTips">Total Credit Card Tips ($)</label>
+                    <input type="number" id="totalTips" min="0" step="0.01" placeholder="0.00">
+                </div>
+
+            </div>
+        </section>
+
+        <!-- EMPLOYEE INFORMATION -->
+
+        <section class="panel">
+
+            <div class="section-number">02 / EMPLOYEE INFORMATION</div>
+
+            <div class="section-heading">
+                <div>
+                    <h2>Employee Hours</h2>
+                    <p>Enter eligible hours worked during the selected pay period.</p>
+                </div>
+
+                <button type="button" id="addEmployee" class="btn btn-secondary">
+                    + Add Employee
+                </button>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Employee ID</th>
+                            <th>Employee Name</th>
+                            <th>Hours Worked</th>
+                            <th class="no-print">Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="employeeTable"></tbody>
+                </table>
+            </div>
+
+            <div class="button-group">
+                <button type="button" id="calculateBtn" class="btn btn-primary">
+                    Calculate Distribution
+                </button>
+
+                <button type="button" id="resetBtn" class="btn btn-secondary">
+                    Reset
+                </button>
+            </div>
+
+            <p id="message" role="status" aria-live="polite"></p>
+
+        </section>
+
+        <!-- SUMMARY DASHBOARD -->
+
+        <section class="summary-grid">
+
+            <div class="summary-card">
+                <span>Total Credit Card Tips</span>
+                <h2 id="summaryTips">$0.00</h2>
+                <small>Available tip pool</small>
+            </div>
+
+            <div class="summary-card">
+                <span>Total Staff Hours</span>
+                <h2 id="summaryHours">0.00</h2>
+                <small>Combined eligible hours</small>
+            </div>
+
+            <div class="summary-card featured">
+                <span>Hourly Tip Rate</span>
+                <h2 id="hourlyRate">$0.00</h2>
+                <small>Approximate tips per hour</small>
+            </div>
+
+            <div class="summary-card">
+                <span>Eligible Employees</span>
+                <h2 id="employeeCount">0</h2>
+                <small>Participating staff</small>
+            </div>
+
+        </section>
+
+        <!-- DISTRIBUTION REPORT -->
+
+        <section class="panel" id="report">
+
+            <div class="section-number">03 / DISTRIBUTION REPORT</div>
+
+            <div class="section-heading">
+                <div>
+                    <h2>Employee Tip Allocation</h2>
+                    <p id="reportDetails">Calculate distribution to generate your report.</p>
+                </div>
+            </div>
+
+            <div class="table-wrapper">
+                <table class="report-table">
+
+                    <thead>
+                        <tr>
+                            <th>Employee ID</th>
+                            <th>Employee Name</th>
+                            <th>Hours</th>
+                            <th>Tip Share</th>
+                            <th>Tip Payout</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="resultTable">
+                        <tr>
+                            <td colspan="5" class="empty-state">
+                                No distribution calculated yet.
+                            </td>
+                        </tr>
+                    </tbody>
+
+                    <tfoot>
+                        <tr>
+                            <td colspan="2">TOTAL</td>
+                            <td id="reportHours">0.00</td>
+                            <td id="reportShare">0%</td>
+                            <td id="reportTotal">$0.00</td>
+                        </tr>
+                    </tfoot>
+
+                </table>
+            </div>
+
+            <div class="reconciliation">
+
+                <div>
+                    <span>Total Tip Pool</span>
+                    <strong id="reconcileTips">$0.00</strong>
+                </div>
+
+                <div>
+                    <span>Total Distributed</span>
+                    <strong id="distributedTips">$0.00</strong>
+                </div>
+
+                <div class="balance">
+                    <span>Undistributed Balance</span>
+                    <strong id="remainingBalance">$0.00</strong>
+                </div>
+
+            </div>
+
+            <div class="button-group no-print">
+
+                <button type="button" id="downloadBtn" class="btn btn-primary" disabled>
+                    Download CSV Report
+                </button>
+
+                <button type="button" id="printBtn" class="btn btn-secondary" disabled>
+                    Print Report
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- CALCULATION METHOD -->
+
+        <section class="method">
+            <h3>Calculation Method</h3>
+
+            <p>Total Credit Card Tips ÷ Combined Employee Hours = Hourly Tip Rate</p>
+
+            <p>Individual Employee Hours × Hourly Tip Rate = Employee Tip Payout</p>
+
+            <small>
+                This application uses proportional, hours-based tip distribution.
+                Include only eligible employees and hours from the same pay period.
+                Payouts are rounded and reconciled to the nearest cent.
+                This tool does not process payroll or calculate taxes.
+            </small>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="footer-logo">TipShare.</div>
+        <p>Hospitality Tip Pool Management System</p>
+        <p>Built with HTML, CSS and JavaScript.</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

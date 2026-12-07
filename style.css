@@ -488,5 +488,33 @@ footer p {
         break-inside: avoid;
     }
 }
+/* Hataw Negosyo Navigation */
 
+.hataw-navigation {
+    padding: 16px 20px;
+}
+
+.hataw-back-button {
+    display: inline-flex;
+    align-items: center;
+    padding: 12px 20px;
+    background-color: #215b43;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+}
+
+.hataw-back-button:hover {
+    background-color: #174330;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+}
+
+.hataw-back-button:focus-visible {
+    outline: 3px solid #82b99b;
+    outline-offset: 3px;
+}
 /* END OF TIPSHARE STYLESHEET */
